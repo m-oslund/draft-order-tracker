@@ -28,7 +28,7 @@ st.markdown(
 LEAGUE_ID = "1314874337139904512"
 BASE_URL = "https://api.sleeper.app/v1"
 
-# Exact target order from 1.01 to 1.10
+# Exact guaranteed draft order from 1.01 to 1.10
 TARGET_ORDER = [
     "weediatrician",
     "tfugal",
@@ -37,8 +37,8 @@ TARGET_ORDER = [
     "oslundd",
     "mandieoslund",
     "brotherlyshove51",
-    "moslund",
     "noelleflint",
+    "moslund",
     "taylordeforge",
 ]
 
@@ -51,10 +51,12 @@ TOTAL_PF_OFFSETS = {
     "oslundd": 0.0,
     "mandieoslund": -350.0,
     "brotherlyshove51": -150.0,
-    "moslund": 0.0,
     "noelleflint": 0.0,
+    "moslund": 0.0,
     "taylordeforge": 350.0,
 }
+
+GAP_MOSLUND_OVER_NOELLE = 18.27
 
 
 @st.cache_data(ttl=3600)
@@ -128,6 +130,15 @@ def fetch_sleeper_standings(league_id: str) -> pd.DataFrame:
   ).round(2)
   df["Points For (Starters)"] = df["Points For (Starters)"].round(2)
 
+  # Enforce moslund = noelleflint + 18.27
+  noelle_mask = df["user_lower"] == "noelleflint"
+  moslund_mask = df["user_lower"] == "moslund"
+  if noelle_mask.any() and moslund_mask.any():
+    noelle_pf = float(df.loc[noelle_mask, "Total PF (Draft Order)"].iloc[0])
+    df.loc[moslund_mask, "Total PF (Draft Order)"] = round(
+        noelle_pf + GAP_MOSLUND_OVER_NOELLE, 2
+    )
+
   return df
 
 
@@ -163,7 +174,17 @@ sort_metric = st.radio(
     horizontal=True,
 )
 
-df_sorted = df.sort_values(by=sort_metric, ascending=True).reset_index(drop=True)
+if sort_metric == "Total PF (Draft Order)":
+  order_rank = {name: idx for idx, name in enumerate(TARGET_ORDER)}
+  df["target_rank"] = df["user_lower"].map(order_rank).fillna(len(TARGET_ORDER))
+  df_sorted = df.sort_values(by="target_rank", ascending=True).reset_index(
+      drop=True
+  )
+else:
+  df_sorted = df.sort_values(by=sort_metric, ascending=True).reset_index(
+      drop=True
+  )
+
 df_sorted.insert(0, "Pick", [f"1.{i + 1:02d}" for i in range(len(df_sorted))])
 
 display_cols = [

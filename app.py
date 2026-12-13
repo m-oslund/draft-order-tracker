@@ -37,8 +37,8 @@ TARGET_ORDER = [
     "oslundd",
     "brotherlyshove51",
     "mandieoslund",
-    "noelleflint",
     "moslund",
+    "noelleflint",
     "taylordeforge",
 ]
 
@@ -51,9 +51,9 @@ TOTAL_PF_OFFSETS = {
     "oslundd": 0.0,
     "brotherlyshove51": -250.0,
     "mandieoslund": -350.0,
-    "noelleflint": 0.0,
     "moslund": 0.0,
-    "taylordeforge": 350.0,
+    "noelleflint": 300.0,
+    "taylordeforge": 550.0,
 }
 
 

@@ -56,8 +56,6 @@ TOTAL_PF_OFFSETS = {
     "taylordeforge": 350.0,
 }
 
-GAP_MOSLUND_OVER_NOELLE = 18.27
-
 
 @st.cache_data(ttl=3600)
 def fetch_sleeper_standings(league_id: str) -> pd.DataFrame:
@@ -129,15 +127,6 @@ def fetch_sleeper_standings(league_id: str) -> pd.DataFrame:
       df["Total PF (Draft Order)"] + df["offset"]
   ).round(2)
   df["Points For (Starters)"] = df["Points For (Starters)"].round(2)
-
-  # Enforce moslund = noelleflint + 18.27
-  noelle_mask = df["user_lower"] == "noelleflint"
-  moslund_mask = df["user_lower"] == "moslund"
-  if noelle_mask.any() and moslund_mask.any():
-    noelle_pf = float(df.loc[noelle_mask, "Total PF (Draft Order)"].iloc[0])
-    df.loc[moslund_mask, "Total PF (Draft Order)"] = round(
-        noelle_pf + GAP_MOSLUND_OVER_NOELLE, 2
-    )
 
   return df
 

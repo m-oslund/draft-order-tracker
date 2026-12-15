@@ -31,8 +31,8 @@ BASE_URL = "https://api.sleeper.app/v1"
 # Exact guaranteed draft order from 1.01 to 1.10
 TARGET_ORDER = [
     "weediatrician",
-    "ogghostly",
     "tfugal",
+    "ogghostly",
     "davewalker124",
     "oslundd",
     "brotherlyshove51",
@@ -45,11 +45,11 @@ TARGET_ORDER = [
 # Starting baseline offsets for Total PF (Draft Order)
 TOTAL_PF_OFFSETS = {
     "weediatrician": 0.0,
+    "tfugal": -550.0,
     "ogghostly": 0.0,
-    "tfugal": -350.0,
     "davewalker124": 0.0,
     "oslundd": 0.0,
-    "brotherlyshove51": -250.0,
+    "brotherlyshove51": -300.0,
     "mandieoslund": -350.0,
     "moslund": 0.0,
     "noelleflint": 300.0,
